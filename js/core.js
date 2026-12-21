@@ -469,8 +469,6 @@ WaqtX.nav = {
       document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
       });
-        ham.setAttribute('aria-expanded', 'false');
-      });
     }
 
     /* Phase 3: scroll-hide navbar and bottom nav on mobile */
