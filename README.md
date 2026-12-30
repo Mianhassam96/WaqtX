@@ -1,4 +1,4 @@
-# WaqtX V2 — Your Time. Your Faith. Your History.
+# WaqtX — Your Time. Your Faith. Your History.
 
 > *"By time — indeed, mankind is in loss. Except for those who have believed and done righteous deeds."*
 > — Quran 103:1–3
