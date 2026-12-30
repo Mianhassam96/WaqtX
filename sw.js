@@ -1,10 +1,10 @@
 'use strict';
 /* ═══════════════════════════════════════════════
    WaqtX — Service Worker
-   Cache: waqtx-v31
-   Phase 1.3: Prayer page UX — 3-level hierarchy, orbit removed
+   Cache: waqtx-v32
+   Phase 1.4: Navigation polish — transitions, active states, safe area
    ═══════════════════════════════════════════════ */
-var CACHE = 'waqtx-v31';
+var CACHE = 'waqtx-v32';
 var ASSETS = [
   './',
   './index.html',
