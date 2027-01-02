@@ -1,10 +1,10 @@
 'use strict';
 /* ═══════════════════════════════════════════════
    WaqtX — Service Worker
-   Cache: waqtx-v33
-   Phase 1.4: Navigation polish — transitions, active states, safe area
+   Cache: waqtx-v34
+   Phase 1.6: Explore page UX
    ═══════════════════════════════════════════════ */
-var CACHE = 'waqtx-v33';
+var CACHE = 'waqtx-v34';
 var ASSETS = [
   './',
   './index.html',

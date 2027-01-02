@@ -6,20 +6,20 @@
   <title>WaqtX — Islamic History</title>
   <meta name="description" content="Explore 1400 years of Islamic civilization — Prophets, Seerah, Companions, caliphates, scholars, scientists, and the places that shaped history. Every claim sourced."/>
   <meta name="theme-color" content="#F7F8F5"/>
-    <meta property="og:type"        content="website"/>
+  <meta property="og:type"        content="website"/>
   <meta property="og:title"       content="WaqtX — Islamic History"/>
   <meta property="og:description" content="Explore 1,400 years of Islamic civilization — Prophets, Companions, caliphates, scholars and more. Every claim sourced."/>
   <meta property="og:url"         content="https://mianhassam96.github.io/WaqtX/explore.html"/>
   <meta property="og:image"       content="https://mianhassam96.github.io/WaqtX/og-image.svg"/>
   <meta name="twitter:card"       content="summary_large_image"/>
   <link rel="canonical"           href="https://mianhassam96.github.io/WaqtX/explore.html"/>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="manifest" href="manifest.json"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=Cinzel:wght@600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
-  
+
   <script>
     (function(){var s='light';try{s=localStorage.getItem('waqtx_theme')||'light';}catch(e){}if(s&&s!=='light')document.documentElement.setAttribute('data-theme',s);var l='en';try{l=localStorage.getItem('waqtx_lang')||'en';}catch(e){}if(l&&l!=='en'){document.documentElement.setAttribute('lang',l);if(l==='ur'||l==='ar')document.documentElement.setAttribute('dir','rtl');}})();
   </script>
@@ -97,179 +97,141 @@
 
 <div class="page-wrap">
 <main id="main-content" aria-label="Islamic history explorer">
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <div class="page-hero-icon" aria-hidden="true">&#x1F3DB;</div>
-    <h1 class="page-hero-title">Islamic History</h1>
-    <p class="page-hero-sub">Explore 1,400 years of faith, knowledge and civilization.</p>
-  </div>
-</div>
 
+  <!-- 1. HERO -->
+  <section class="exp-hero">
+    <h1 class="exp-hero-title">Islamic History</h1>
+    <p class="exp-hero-sub">1,400 years of faith, knowledge and civilization. Every claim sourced.</p>
+    <div class="explore-stats-bar" id="explore-stats-bar" aria-live="polite"></div>
+  </section>
 
-
-
-<!-- NAV V2 -->
-</div>
-</section>
-
-<!-- ════════ PEOPLE EXPLORER ════════ -->
-<section class="section" id="people-explorer-section">
-  <div class="section-inner">
-    <div class="section-heading">
-      <span class="sh-line" aria-hidden="true"></span>
-      <span class="sh-icon" aria-hidden="true">◆</span>
-      <span class="sh-text">PEOPLE EXPLORER</span>
-      <span class="sh-icon" aria-hidden="true">◆</span>
-      <span class="sh-line" aria-hidden="true"></span>
-    </div>
-    <p class="section-sub">Prophets, Companions, and Scholars — the people who shaped Islamic civilization.</p>
-
-    <div class="people-tabs" role="tablist" aria-label="People categories">
-      <button class="people-tab active" data-tab="prophets"   role="tab" aria-selected="true"  aria-controls="tab-prophets">&#x1F9BF; Prophets</button>
-      <button class="people-tab"        data-tab="companions" role="tab" aria-selected="false" aria-controls="tab-companions">&#x2B50; Companions</button>
-      <button class="people-tab"        data-tab="scholars"   role="tab" aria-selected="false" aria-controls="tab-scholars">&#x1F4DC; Scholars</button>
-    </div>
-
-    <div class="people-panel active" id="tab-prophets"   role="tabpanel">
-      <div class="people-grid" id="people-grid-prophets"></div>
-    </div>
-    <div class="people-panel"        id="tab-companions" role="tabpanel">
-      <div class="people-grid" id="people-grid-companions"></div>
-    </div>
-    <div class="people-panel"        id="tab-scholars"   role="tabpanel">
-      <div class="people-grid" id="people-grid-scholars"></div>
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 2: ALL ENTRIES (search + filter grid) -->
-<section class="section" id="explore-all">
-  <div class="section-inner">
-    <div class="section-heading">
-      <span class="sh-line" aria-hidden="true"></span>
-      <span class="sh-icon" aria-hidden="true">◆</span>
-      <span class="sh-text">ALL ENTRIES</span>
-      <span class="sh-icon" aria-hidden="true">◆</span>
-      <span class="sh-line" aria-hidden="true"></span>
-    </div>
-
-    <!-- Search + type filter -->
-    <div class="explore-filter-bar" id="explore-filter-bar">
+  <!-- 2. SEARCH -->
+  <section class="section exp-section" id="exp-search-section">
+    <div class="section-inner">
+      <div class="exp-section-label">Search</div>
       <div class="explore-search-wrap">
         <span class="explore-search-icon" aria-hidden="true">&#x1F50D;</span>
         <input type="search" class="explore-search" id="explore-search"
-          placeholder="Search here, or try the full Search page&#x2026;"
+          placeholder="Search 1,400 years of Islamic history&#x2026;"
           aria-label="Search Islamic history" autocomplete="off"/>
       </div>
-      <button class="filter-chip active" data-type="all">All</button>
-      <button class="filter-chip" data-type="event">Events</button>
-      <button class="filter-chip" data-type="person">People</button>
-      <button class="filter-chip" data-type="dynasty">Dynasties</button>
-      <button class="filter-chip" data-type="place">Places</button>
-      <button class="filter-chip" data-type="civilization">Civilizations</button>
-      <a href="search.html" class="filter-chip" style="background:rgba(20,184,166,0.07);border-color:rgba(20,184,166,0.25);color:var(--teal);text-decoration:none;">&#x1F50E; Full Search</a>
     </div>
+  </section>
 
-    <!-- Stats bar -->
-    <div class="explore-stats-bar" id="explore-stats-bar" aria-live="polite"></div>
-    <!-- Results count -->
-    <div id="explore-count" style="font-size:0.8rem;color:var(--text3);margin-bottom:20px;" aria-live="polite"></div>
-
-    <!-- Cards grid -->
-    <div class="history-grid" id="history-grid" aria-live="polite"></div>
-
-    <!-- Empty state -->
-    <div class="explore-empty hidden" id="explore-empty" style="text-align:center;padding:60px 0;">
-      <div style="font-size:2.5rem;margin-bottom:16px;" aria-hidden="true">🔍</div>
-      <div style="font-size:1rem;color:var(--text3);">No results. Try a different search or filter.</div>
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 3: SOURCE PHILOSOPHY -->
-<section class="section section-alt" id="sources-note">
-  <div class="section-inner" style="max-width:720px;">
-    <div class="section-heading">
-      <span class="sh-line" aria-hidden="true"></span>
-      <span class="sh-icon" aria-hidden="true">◆</span>
-      <span class="sh-text">BEAUTIFUL ENOUGH TO EXPLORE. CAREFUL ENOUGH TO TRUST.</span>
-      <span class="sh-icon" aria-hidden="true">◆</span>
-      <span class="sh-line" aria-hidden="true"></span>
-    </div>
-    <div class="card card-gold" style="max-width:680px;margin:0 auto;">
-      <p style="font-size:0.95rem;color:var(--text2);line-height:1.85;margin-bottom:18px;">
-        WaqtX treats Islamic knowledge with honesty. Every entry is tagged with its evidence type and certainty level — so you always know the basis of what you are reading.
-      </p>
-      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px;">
-        <div style="display:flex;align-items:flex-start;gap:12px;">
-          <span class="ev-badge ev-quran" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Quran</span>
-          <span style="font-size:0.85rem;color:var(--text3);">Direct verse references. Primary source. Takes precedence in all religious matters.</span>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:12px;">
-          <span class="ev-badge ev-hadith" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Hadith</span>
-          <span style="font-size:0.85rem;color:var(--text3);">Collection + chapter + hadith number. Grading (sahih/hasan) noted where relevant.</span>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:12px;">
-          <span class="ev-badge ev-classical" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Classical</span>
-          <span style="font-size:0.85rem;color:var(--text3);">Ibn Hisham, al-Tabari, Ibn Sa'd, al-Baladhuri, Ibn Kathir and other major traditional sources.</span>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:12px;">
-          <span class="ev-badge ev-academic" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Academic</span>
-          <span style="font-size:0.85rem;color:var(--text3);">Modern historical scholarship. Valuable for context and corroboration — distinct from religious authority.</span>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:12px;">
-          <span class="ev-badge ev-disputed" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Disputed</span>
-          <span style="font-size:0.85rem;color:var(--text3);">Where different accounts exist, we say so — rather than presenting one version as unquestionable.</span>
-        </div>
+  <!-- 3. BROWSE BY ERA -->
+  <section class="section exp-section" id="exp-era-section">
+    <div class="section-inner">
+      <div class="exp-section-label">Browse by Era</div>
+      <div class="filter-bar" id="era-filter-bar" role="group" aria-label="Filter by era">
+        <button class="filter-chip active" data-era="all" aria-selected="true">All Eras</button>
+        <button class="filter-chip" data-era="seerah"   aria-selected="false">Seerah</button>
+        <button class="filter-chip" data-era="rashidun" aria-selected="false">Rashidun</button>
+        <button class="filter-chip" data-era="umayyad"  aria-selected="false">Umayyad</button>
+        <button class="filter-chip" data-era="abbasid"  aria-selected="false">Abbasid</button>
+        <button class="filter-chip" data-era="ottoman"  aria-selected="false">Ottoman</button>
+        <button class="filter-chip" data-era="scholars" aria-selected="false">Scholars</button>
       </div>
-      <p style="font-size:0.8rem;color:var(--text4);line-height:1.7;">
-        Honest acknowledgment of what is established vs. debated is a sign of scholarly integrity — a value central to the Islamic tradition of &#x2018;ilm (knowledge).
-      </p>
+      <div class="era-cards-grid" id="era-cards-container"></div>
+    </div>
+  </section>
+
+  <!-- 4. BROWSE BY TYPE + RESULTS -->
+  <section class="section exp-section" id="explore-all">
+    <div class="section-inner">
+      <div class="exp-section-label">Browse by Type</div>
+      <div class="filter-bar" id="explore-filter-bar" role="group" aria-label="Filter by type">
+        <button class="filter-chip active" data-type="all">All</button>
+        <button class="filter-chip" data-type="event">Events</button>
+        <button class="filter-chip" data-type="person">People</button>
+        <button class="filter-chip" data-type="dynasty">Dynasties</button>
+        <button class="filter-chip" data-type="place">Places</button>
+        <button class="filter-chip" data-type="civilization">Civilizations</button>
+        <a href="search.html" class="filter-chip" style="background:rgba(20,184,166,0.07);border-color:rgba(20,184,166,0.25);color:var(--teal);text-decoration:none;">&#x1F50E; Full Search</a>
+      </div>
+      <div id="explore-count" style="font-size:0.8rem;color:var(--text3);margin-bottom:20px;" aria-live="polite"></div>
+      <div class="history-grid" id="history-grid" aria-live="polite"></div>
+      <div class="explore-empty hidden" id="explore-empty" style="text-align:center;padding:60px 0;">
+        <div style="font-size:2.5rem;margin-bottom:16px;" aria-hidden="true">&#x1F50D;</div>
+        <div style="font-size:1rem;color:var(--text3);">No results. Try a different search or filter.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ERA VIEW PANEL -->
+  <section class="section exp-section hidden" id="era-view-section">
+    <div class="section-inner">
+      <div id="era-view-panel"></div>
+    </div>
+  </section>
+
+  <!-- 6. VISUAL TIMELINE -->
+  <section class="section exp-section" id="vis-timeline-section">
+    <div class="section-inner">
+      <div class="exp-section-label">1,400-Year Timeline</div>
+      <p class="exp-section-desc">Drag to scroll. Click any event to read the full entry.</p>
+      <div class="vis-timeline-wrap" id="vis-timeline-wrap">
+        <div class="vis-timeline-inner" id="vis-timeline-inner"></div>
+      </div>
+      <div class="vis-tooltip" id="vis-tooltip"></div>
+    </div>
+  </section>
+
+  <!-- 7. PEOPLE EXPLORER -->
+  <section class="section exp-section" id="people-explorer-section">
+    <div class="section-inner">
+      <div class="exp-section-label">People Explorer</div>
+      <p class="exp-section-desc">Prophets, Companions, and Scholars — the people who shaped Islamic civilization.</p>
+      <div class="people-tabs" role="tablist" aria-label="People categories">
+        <button class="people-tab active" data-tab="prophets"   role="tab" aria-selected="true"  aria-controls="tab-prophets">&#x1F9BF; Prophets</button>
+        <button class="people-tab"        data-tab="companions" role="tab" aria-selected="false" aria-controls="tab-companions">&#x2B50; Companions</button>
+        <button class="people-tab"        data-tab="scholars"   role="tab" aria-selected="false" aria-controls="tab-scholars">&#x1F4DC; Scholars</button>
+      </div>
+      <div class="people-panel active" id="tab-prophets"   role="tabpanel"><div class="people-grid" id="people-grid-prophets"></div></div>
+      <div class="people-panel"        id="tab-companions" role="tabpanel"><div class="people-grid" id="people-grid-companions"></div></div>
+      <div class="people-panel"        id="tab-scholars"   role="tabpanel"><div class="people-grid" id="people-grid-scholars"></div></div>
+    </div>
+  </section>
+
+  <!-- 8. ON SOURCES -->
+  <section class="section section-alt" id="sources-note">
+    <div class="section-inner" style="max-width:720px;">
+      <div class="exp-section-label">On Sources</div>
+      <div class="card card-gold" style="max-width:680px;margin:0 auto;">
+        <p style="font-size:0.95rem;color:var(--text2);line-height:1.85;margin-bottom:18px;">
+          WaqtX treats Islamic knowledge with honesty. Every entry is tagged with its evidence type and certainty level — so you always know the basis of what you are reading.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px;">
+          <div style="display:flex;align-items:flex-start;gap:12px;"><span class="ev-badge ev-quran" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Quran</span><span style="font-size:0.85rem;color:var(--text3);">Direct verse references. Primary source. Takes precedence in all religious matters.</span></div>
+          <div style="display:flex;align-items:flex-start;gap:12px;"><span class="ev-badge ev-hadith" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Hadith</span><span style="font-size:0.85rem;color:var(--text3);">Collection + chapter + hadith number. Grading (sahih/hasan) noted where relevant.</span></div>
+          <div style="display:flex;align-items:flex-start;gap:12px;"><span class="ev-badge ev-classical" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Classical</span><span style="font-size:0.85rem;color:var(--text3);">Ibn Hisham, al-Tabari, Ibn Sa&#x2018;d, al-Baladhuri, Ibn Kathir and other major traditional sources.</span></div>
+          <div style="display:flex;align-items:flex-start;gap:12px;"><span class="ev-badge ev-academic" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Academic</span><span style="font-size:0.85rem;color:var(--text3);">Modern historical scholarship. Valuable for context and corroboration — distinct from religious authority.</span></div>
+          <div style="display:flex;align-items:flex-start;gap:12px;"><span class="ev-badge ev-disputed" style="flex-shrink:0;"><span class="ev-badge-dot"></span>Disputed</span><span style="font-size:0.85rem;color:var(--text3);">Where different accounts exist, we say so — rather than presenting one version as unquestionable.</span></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text4);line-height:1.7;">Honest acknowledgment of what is established vs. debated is a sign of scholarly integrity — a value central to the Islamic tradition of &#x2018;ilm (knowledge).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. HISTORY MODAL -->
+  <div class="history-modal-overlay hidden" id="history-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="history-modal" id="history-modal">
+      <div class="hm-header">
+        <button class="hm-close" id="hm-close-btn" aria-label="Close">&#x2715;</button>
+        <div class="hm-date-row" id="modal-date-row"></div>
+        <h2 class="hm-modal-title" id="modal-title"></h2>
+        <p class="hm-modal-subtitle" id="modal-subtitle"></p>
+      </div>
+      <div class="hm-body" id="modal-body"></div>
     </div>
   </div>
-</section>
 
-<!-- DETAIL MODAL -->
-<div class="history-modal-overlay hidden" id="history-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="history-modal" id="history-modal">
-    <div class="hm-header">
-      <button class="hm-close" id="hm-close-btn" aria-label="Close">&#x2715;</button>
-      <div class="hm-date-row" id="modal-date-row"></div>
-      <h2 class="hm-modal-title" id="modal-title"></h2>
-      <p class="hm-modal-subtitle" id="modal-subtitle"></p>
-    </div>
-    <div class="hm-body" id="modal-body"></div>
-  </div>
-</div>
+</main>
+</div><!-- /page-wrap -->
 
-<!-- BOTTOM NAV -->
 <script src="js/core.js"></script>
 <script src="js/history-data.js"></script>
 <script src="js/explore.js"></script>
 
-
-
-
-  <div class="more-group">
-    <div class="more-group-label">Personal</div>
-    <div class="more-grid">
-      <a href="profile.html"    class="more-item"><span class="more-item-icon" aria-hidden="true">&#x1F464;</span>Profile</a>
-      <a href="journey.html"    class="more-item"><span class="more-item-icon" aria-hidden="true">&#x1F319;</span>Journey</a>
-      <a href="reflection.html" class="more-item"><span class="more-item-icon" aria-hidden="true">&#x1FA94;</span>Reflect</a>
-      <a href="search.html"     class="more-item"><span class="more-item-icon" aria-hidden="true">&#x1F50E;</span>Search</a>
-    </div>
-  </div>
-  <div class="more-group">
-    <div class="more-group-label">App</div>
-    <div class="more-grid">
-      <a href="settings.html"   class="more-item"><span class="more-item-icon" aria-hidden="true">&#x2699;&#xFE0F;</span>Settings</a>
-      <a href="privacy.html"    class="more-item"><span class="more-item-icon" aria-hidden="true">&#x1F512;</span>Privacy</a>
-    </div>
-  </div>
-</div>
-
-</main>
-</div><!-- /page-wrap -->
 <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
   <a href="index.html" class="bnav-item"><span class="bnav-icon" aria-hidden="true">&#x2600;&#xFE0F;</span><span class="bnav-label">Today</span></a>
   <a href="prayers.html" class="bnav-item"><span class="bnav-icon" aria-hidden="true">&#x1F54C;</span><span class="bnav-label">Prayer</span></a>
