@@ -6604,3 +6604,81 @@ html.font-large  { font-size: 18px; }
    The last-defined rule wins; check sections 9–12 for
    canonical values before adding more nav overrides.
    ───────────────────────────────────────── */
+
+/* ═══════════════════════════════════════════════════════════════
+   PHASE 1.5 — JOURNEY PAGE
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Hero ────────────────────────────────────────────────────── */
+.jrn-hero {
+  background: var(--primary);
+  color: #fff;
+  padding-block: var(--sp-10) var(--sp-9);
+}
+.jrn-hero-inner {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: var(--sp-5);
+}
+.jrn-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--sp-3);
+}
+.jrn-hero-sub {
+  font-size: var(--text-base);
+  color: rgba(255,255,255,0.7);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+  max-width: 520px;
+}
+
+/* ── No DOB state ────────────────────────────────────────────── */
+.jrn-no-dob { padding-block: var(--sp-8); }
+.jrn-no-dob.hidden { display: none; }
+.jrn-no-dob-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: var(--sp-7) var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  max-width: 520px;
+}
+.jrn-no-dob-text {
+  font-size: var(--text-base);
+  color: var(--text-2);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+/* ── Update link (shown when DOB already set) ────────────────── */
+.jrn-update-link {
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  margin-block-start: var(--sp-5);
+}
+.jrn-update-link a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.jrn-update-link a:hover { text-decoration: underline; }
+
+/* ── Dark mode ───────────────────────────────────────────────── */
+[data-theme="dark"] .jrn-hero       { background: var(--bg2); }
+[data-theme="dark"] .jrn-no-dob-card { background: var(--bg3); }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .jrn-hero { padding-block: var(--sp-12) var(--sp-10); }
+}
+
+/* ── RTL ─────────────────────────────────────────────────────── */
+[dir="rtl"] .jrn-no-dob-card { align-items: flex-end; }
+   ───────────────────────────────────────── */

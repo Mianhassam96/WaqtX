@@ -45,23 +45,10 @@ function calcStats(dob) {
    LIFE OVERVIEW
    ══════════════════════════════════════ */
 function renderLifeOverview(stats) {
-  var name = S.get('name') || '';
-  var dob  = S.get('dob') || '';
+  /* Use WaqtX.profile contract — not raw S.get */
+  var name = WaqtX.profile.getName();
 
-  if (!dob) {
-    var section = el('life-overview');
-    if (section) {
-      section.innerHTML =
-        '<div class="journey-prompt">' +
-          '<div class="jp-icon">🌙</div>' +
-          '<div class="jp-text">Enter your date of birth on the ' +
-            '<a href="index.html">Home page</a> to see your personal Islamic journey.</div>' +
-        '</div>';
-    }
-    return;
-  }
-
-  setText('journey-name', name ? 'Assalamu Alaikum, ' + name : 'Assalamu Alaikum');
+  setText('journey-name', name ? 'Assalamu Alaikum, ' + name : 'Your Journey');
   setText('journey-dob-greg', stats.birth.toLocaleDateString('en-US',
     { day:'numeric', month:'long', year:'numeric' }));
   setText('journey-dob-hijri', hijriStr(stats.hijriBirth));
@@ -278,13 +265,14 @@ function renderLifeRemaining(stats) {
 }
 
 /* ══════════════════════════════════════
-   ISLAMIC TIME CAPSULE
+   CAPSULE
    ══════════════════════════════════════ */
 function renderCapsule(stats) {
   var card = el('capsule-card');
   if (!card) return;
-  var name = S.get('name') || 'A Muslim';
-  var dob  = S.get('dob') || '';
+  /* Use WaqtX.profile contract */
+  var name   = WaqtX.profile.getName() || 'A Muslim';
+  var dob    = WaqtX.profile.getDob()  || '';
   var dobFmt = dob
     ? new Date(dob.replace(/-/g,'/')).toLocaleDateString('en-US',
         { day:'numeric', month:'long', year:'numeric' })
@@ -351,66 +339,35 @@ function initCapsuleShare() {
 }
 
 /* ══════════════════════════════════════
-   DOB INPUT (if not set)
-   ══════════════════════════════════════ */
-function initDOBInput() {
-  var form      = el('journey-dob-form');
-  if (!form) return;
-  var input     = el('journey-dob-input');
-  var nameInput = el('journey-name-input');
-  if (!input) return;
-
-  var savedDob  = S.get('dob');
-  var savedName = S.get('name');
-  if (savedDob  && input)     input.value     = savedDob;
-  if (savedName && nameInput) nameInput.value  = savedName;
-
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    var dob = input.value;
-    if (!dob) return;
-    if (nameInput && nameInput.value.trim()) S.set('name', nameInput.value.trim());
-    S.set('dob', dob);
-    initJourneyPage();
-  });
-}
-
-/* ══════════════════════════════════════
    BOOT
+   Uses WaqtX.profile.getDob() — not raw S.get('dob')
+   No-DOB state links to profile.html
    ══════════════════════════════════════ */
 function initJourneyPage() {
-  var dob = S.get('dob');
+  var dob = WaqtX.profile.getDob();
+
+  var noDobEl = el('jrn-no-dob');
+
   if (!dob) {
-    initDOBInput();
-    /* Clear skeleton shimmer — show clean dashes, not shimmering placeholders */
+    /* Show no-DOB prompt */
+    if (noDobEl) noDobEl.classList.remove('hidden');
+
+    /* Clear skeleton shimmer on counter IDs */
     ['counter-ramadans','counter-eids-fitr','counter-eids-adha','counter-jumuahs',
      'counter-laylatul-qadr','counter-fasting-days','prayer-moments-count'].forEach(function(id) {
       var e = el(id);
-      if (e) {
-        e.textContent = '—';
-        e.classList.remove('skeleton-val', 'skeleton-num', 'skeleton');
-      }
+      if (e) { e.textContent = '—'; e.classList.remove('skeleton-val','skeleton-num','skeleton'); }
     });
     ['journey-dob-greg','journey-dob-hijri','journey-age','journey-days'].forEach(function(id) {
       var e = el(id);
-      if (e) {
-        e.textContent = '—';
-        e.classList.remove('skeleton-val', 'skeleton-text', 'skeleton-xl', 'skeleton');
-      }
+      if (e) { e.textContent = '—'; e.classList.remove('skeleton-val','skeleton-text','skeleton-xl','skeleton'); }
     });
-    /* Show empty state prompt in the overview section */
-    var overviewInner = document.querySelector('#life-overview .section-inner');
-    if (overviewInner && !overviewInner.querySelector('.empty-state')) {
-      var prompt = document.createElement('div');
-      prompt.className = 'empty-state';
-      prompt.style.marginTop = '24px';
-      prompt.innerHTML =
-        '<div class="empty-state-icon">🌙</div>' +
-        '<div>Enter your date of birth below to see your personal Islamic journey — Ramadans, Jumu\'ahs, milestones and more.</div>';
-      overviewInner.appendChild(prompt);
-    }
+    setText('journey-name', 'Your Journey');
     return;
   }
+
+  /* DOB is set — hide no-DOB prompt and render everything */
+  if (noDobEl) noDobEl.classList.add('hidden');
 
   var stats = calcStats(dob);
   renderLifeOverview(stats);
@@ -420,7 +377,6 @@ function initJourneyPage() {
   renderLifeRemaining(stats);
   renderCapsule(stats);
   initCapsuleShare();
-  initDOBInput();
 }
 
 document.addEventListener('DOMContentLoaded', initJourneyPage);

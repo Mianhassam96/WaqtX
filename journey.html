@@ -81,12 +81,23 @@
 <div class="page-wrap">
 <main id="main-content" aria-label="Islamic journey">
 
-<!-- Page hero -->
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <div class="page-hero-icon" aria-hidden="true">🌙</div>
-    <h1 class="page-hero-title" id="journey-name">My Journey</h1>
-    <p class="page-hero-sub">Your time is an Amanah — a trust from Allah. Every day lived is a chapter He wrote for you.</p>
+<!-- ══════════════════════════════════════════
+     HERO — calm, text-led, no icon clutter
+══════════════════════════════════════════ -->
+<section class="jrn-hero" aria-label="Journey">
+  <div class="jrn-hero-inner">
+    <h1 class="jrn-hero-title" id="journey-name">Your Journey</h1>
+    <p  class="jrn-hero-sub">Your time is an Amanah — a trust from Allah. Every day lived is a chapter He wrote for you.</p>
+  </div>
+</section>
+
+<!-- ════════ NO DOB STATE ════════ -->
+<div class="jrn-no-dob hidden" id="jrn-no-dob">
+  <div class="container">
+    <div class="jrn-no-dob-card">
+      <p class="jrn-no-dob-text">Add your date of birth in Profile to see your personal Islamic journey — Ramadans lived, Jumu'ahs, milestones and more.</p>
+      <a href="profile.html" class="btn btn-primary btn-sm">Go to Profile →</a>
+    </div>
   </div>
 </div>
 
@@ -114,15 +125,7 @@
       </div>
     </div>
 
-    <!-- DOB form -->
-    <form class="journey-dob-form card-secondary" id="journey-dob-form" aria-label="Update your details">
-      <div class="jdf-title">Update Your Details</div>
-      <div class="jdf-row">
-        <input type="text"  id="journey-name-input" class="form-input jdf-input" placeholder="Your name (optional)" maxlength="40" autocomplete="name"/>
-        <input type="date"  id="journey-dob-input"  class="form-input jdf-input" required aria-label="Date of birth"/>
-        <button type="submit" class="btn btn-primary jdf-btn">Update ✦</button>
-      </div>
-    </form>
+    <p class="jrn-update-link">Wrong date? <a href="profile.html">Update in Profile →</a></p>
   </div>
 </section>
 
